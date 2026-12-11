@@ -6,28 +6,33 @@
     <title>Propro9</title>
     <meta name="description" content="Github Pages Site Thingy">
     <link rel="icon" type="image/png" href="favicon.png">
-    
-    <!-- FontAwesome 6 for Social & Platform Icons -->
+
+    <!-- FontAwesome 6 & Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --background: #000000;
-            --panel: rgba(18, 18, 20, 0.75);
-            --panel-border: rgba(255, 255, 255, 0.08);
+            --background: #050508;
+            --panel: rgba(14, 15, 22, 0.82);
+            --panel-border: rgba(99, 102, 241, 0.35);
             --text-main: #ffffff;
-            --text-sub: #a0a0a0;
-            --accent-glow: rgba(30, 110, 219, 0.25);
+            --text-sub: #a5b4fc;
+            --neon-primary: #6366f1;
+            --neon-secondary: #ec4899;
+            --neon-cyan: #22d3ee;
         }
 
         html, body {
             width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: #000;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100%;
+            overflow-x: hidden;
+            background: var(--background);
+            font-family: 'Space Grotesk', sans-serif;
             color: var(--text-main);
             user-select: none;
         }
@@ -41,78 +46,153 @@
             min-height: 100%;
             width: auto;
             height: auto;
-            z-index: -2;
+            z-index: -3;
             transform: translate(-50%, -50%);
             object-fit: cover;
-            filter: brightness(0.65) contrast(1.05);
+            filter: brightness(0.55) contrast(1.15) saturate(1.2);
         }
 
-        /* Overlay vignette */
+        /* Cyber Grid & Vignette Overlay */
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+            z-index: -2;
+        }
+
         .vignette {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at center, transparent 30%, rgba(0,0,0,0.85) 100%);
+            background: radial-gradient(circle at center, transparent 20%, rgba(3, 3, 8, 0.9) 100%);
             pointer-events: none;
             z-index: -1;
         }
 
         /* Top Action Buttons */
-        .top-left { position: fixed; top: 24px; left: 24px; z-index: 10; }
-        .top-right { position: fixed; top: 24px; right: 24px; z-index: 10; }
+        .top-left { position: fixed; top: 20px; left: 20px; z-index: 10; }
+        .top-right { position: fixed; top: 20px; right: 20px; z-index: 10; }
 
         .icon-button {
-            width: 44px;
-            height: 44px;
+            width: 46px;
+            height: 46px;
             display: grid;
             place-items: center;
-            color: #d0d0d0;
-            background: rgba(20, 20, 25, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 50%;
+            color: #fff;
+            background: rgba(18, 20, 32, 0.85);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
             font-size: 16px;
             backdrop-filter: blur(12px);
             cursor: pointer;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.25);
             transition: all 0.2s ease;
         }
 
         .icon-button:hover {
-            color: #fff;
-            background: rgba(40, 40, 50, 0.8);
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-2px);
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+            background: var(--neon-primary);
+            border-color: #fff;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 0 22px rgba(99, 102, 241, 0.7);
         }
 
-        /* Main Bio Card */
+        /* Main Container */
         .container {
             display: flex;
             justify-content: center;
             align-items: center;
-            width: 100vw;
-            height: 100vh;
+            min-height: 100vh;
+            padding: 80px 16px 32px 16px;
         }
 
+        /* Rich HUD Card */
         .card {
-            width: min(520px, 92vw);
+            width: min(560px, 95vw);
             background: var(--panel);
             border: 1px solid var(--panel-border);
-            border-radius: 24px;
-            padding: 32px 28px 24px 28px;
-            backdrop-filter: blur(24px) saturate(140%);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            padding: 0 0 22px 0;
+            backdrop-filter: blur(22px) saturate(160%);
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.85),
+                0 0 35px rgba(99, 102, 241, 0.2),
+                inset 0 0 25px rgba(99, 102, 241, 0.08);
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
             position: relative;
+            overflow: hidden;
+        }
+
+        /* Corner HUD Accents */
+        .card::before, .card::after {
+            content: "";
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--neon-cyan);
+            pointer-events: none;
+            z-index: 5;
+        }
+        .card::before { top: 8px; left: 8px; border-right: none; border-bottom: none; border-top-left-radius: 12px; }
+        .card::after { bottom: 8px; right: 8px; border-left: none; border-top: none; border-bottom-right-radius: 12px; }
+
+        /* Decorative Banner Header */
+        .card-banner {
+            width: 100%;
+            height: 92px;
+            background: linear-gradient(135deg, #312e81 0%, #6366f1 45%, #ec4899 100%);
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 12px 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .banner-pill {
+            background: rgba(0, 0, 0, 0.45);
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 8px #4ade80;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
         }
 
         /* Avatar Section */
         .avatar-wrapper {
             position: relative;
-            width: 96px;
-            height: 96px;
+            width: 108px;
+            height: 108px;
+            margin-top: -54px;
             margin-bottom: 14px;
+            padding: 4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-primary), var(--neon-secondary));
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
         }
 
         .avatar-img {
@@ -120,181 +200,211 @@
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid rgba(255,255,255,0.1);
+            border: 3px solid #0e0f16;
+            display: block;
         }
 
-        .status-dot {
-            position: absolute;
-            bottom: 4px;
-            right: 4px;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            border: 3px solid #121214;
-            background: #747f8d; /* default offline */
+        /* Main Content Padding */
+        .card-body {
+            width: 100%;
+            padding: 0 26px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
-
-        .status-dot.online { background: #23a55a; }
-        .status-dot.idle { background: #f0b232; }
-        .status-dot.dnd { background: #f23f43; }
 
         .username {
-            font-size: 28px;
+            font-size: 32px;
             font-weight: 700;
             letter-spacing: -0.5px;
-            margin-bottom: 4px;
+            background: linear-gradient(90deg, #ffffff, #c7d2fe, #f5d0fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
         }
 
         .tagline {
-            color: var(--text-sub);
-            font-size: 14px;
-            margin-bottom: 12px;
+            color: #d1d5db;
+            font-size: 15px;
+            margin-bottom: 14px;
         }
 
-        .location-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255, 255, 255, 0.06);
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            color: #d0d0d0;
+        /* Interest / Role Badges */
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
             margin-bottom: 20px;
         }
 
-        /* Lanyard Status Box */
-        .lanyard-box {
-            width: 100%;
-            background: rgba(10, 10, 12, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 12px 16px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 22px;
-            text-align: left;
-        }
-
-        .lanyard-avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        .lanyard-details {
-            flex: 1;
-            overflow: hidden;
-        }
-
-        .lanyard-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
+        .badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
             font-weight: 600;
-        }
-
-        .blend-badge {
-            font-size: 10px;
-            background: rgba(255, 255, 255, 0.12);
-            padding: 2px 6px;
+            padding: 5px 11px;
             border-radius: 8px;
-            color: #bbb;
-            font-weight: normal;
-        }
-
-        .lanyard-sub {
-            font-size: 12px;
-            color: #8e9297;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            margin-top: 2px;
-        }
-
-        .lanyard-sub strong { color: #dcddde; }
-
-        .lanyard-art {
-            width: 44px;
-            height: 44px;
-            border-radius: 8px;
-            object-fit: cover;
-        }
-
-        /* Glowing Social Row */
-        .social-row {
-            display: flex;
-            justify-content: center;
+            background: rgba(99, 102, 241, 0.14);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #e0e7ff;
+            display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 6px;
+        }
+
+        .badge.cyan {
+            background: rgba(34, 211, 238, 0.12);
+            border-color: rgba(34, 211, 238, 0.4);
+            color: #cffafe;
+        }
+
+        .badge.pink {
+            background: rgba(236, 72, 153, 0.14);
+            border-color: rgba(236, 72, 153, 0.4);
+            color: #fce7f3;
+        }
+
+        /* Section Divider */
+        .section-label {
             width: 100%;
-            flex-wrap: wrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #818cf8;
             margin-bottom: 12px;
         }
 
-        .social-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            font-size: 18px;
-            color: #fff;
-            text-decoration: none;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
+        .section-label::before,
+        .section-label::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.45), transparent);
         }
 
-        .social-icon img {
+        /* 2-Column Labeled Social Grid */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #f3f4f6;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.22s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn i, .social-btn img {
             width: 22px;
             height: 22px;
+            font-size: 19px;
+            display: grid;
+            place-items: center;
             border-radius: 50%;
             object-fit: cover;
+            flex-shrink: 0;
         }
 
-        /* Specific Glow Colors */
-        .social-icon.discord { color: #5865F2; }
-        .social-icon.discord:hover { background: #5865F2; color: #fff; box-shadow: 0 0 18px #5865F2; }
+        .social-btn span {
+            flex: 1;
+            text-align: left;
+        }
 
-        .social-icon.youtube { color: #FF0000; }
-        .social-icon.youtube:hover { background: #FF0000; color: #fff; box-shadow: 0 0 18px #FF0000; }
+        .social-btn small {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            opacity: 0.6;
+        }
 
-        .social-icon.spotify { color: #1DB954; }
-        .social-icon.spotify:hover { background: #1DB954; color: #fff; box-shadow: 0 0 18px #1DB954; }
+        .social-btn:hover {
+            transform: translateY(-2px);
+            color: #fff;
+        }
 
-        .social-icon.twitch { color: #9146FF; }
-        .social-icon.twitch:hover { background: #9146FF; color: #fff; box-shadow: 0 0 18px #9146FF; }
+        .social-btn.discord i { color: #5865F2; }
+        .social-btn.discord:hover { background: rgba(88, 101, 242, 0.25); border-color: #5865F2; box-shadow: 0 0 18px rgba(88, 101, 242, 0.45); }
 
-        .social-icon.patreon { color: #FF424D; }
-        .social-icon.patreon:hover { background: #FF424D; color: #fff; box-shadow: 0 0 18px #FF424D; }
+        .social-btn.youtube i { color: #FF0000; }
+        .social-btn.youtube:hover { background: rgba(255, 0, 0, 0.22); border-color: #FF0000; box-shadow: 0 0 18px rgba(255, 0, 0, 0.4); }
 
-        .social-icon.saul:hover { background: #e09f3e; box-shadow: 0 0 18px #e09f3e; }
+        .social-btn.spotify i { color: #1DB954; }
+        .social-btn.spotify:hover { background: rgba(29, 185, 84, 0.22); border-color: #1DB954; box-shadow: 0 0 18px rgba(29, 185, 84, 0.4); }
 
-        .social-icon.steam { color: #1b2838; }
-        .social-icon.steam i { color: #66c0f4; }
-        .social-icon.steam:hover { background: #66c0f4; color: #1b2838; box-shadow: 0 0 18px #66c0f4; }
-        .social-icon.steam:hover i { color: #1b2838; }
+        .social-btn.twitch i { color: #9146FF; }
+        .social-btn.twitch:hover { background: rgba(145, 70, 255, 0.24); border-color: #9146FF; box-shadow: 0 0 18px rgba(145, 70, 255, 0.45); }
 
-        .social-icon.xbox { color: #107C41; }
-        .social-icon.xbox:hover { background: #107C41; color: #fff; box-shadow: 0 0 18px #107C41; }
+        .social-btn.patreon i { color: #FF424D; }
+        .social-btn.patreon:hover { background: rgba(255, 66, 77, 0.22); border-color: #FF424D; box-shadow: 0 0 18px rgba(255, 66, 77, 0.4); }
 
+        .social-btn.saul:hover { background: rgba(224, 159, 62, 0.24); border-color: #e09f3e; box-shadow: 0 0 18px rgba(224, 159, 62, 0.45); }
+
+        .social-btn.steam i { color: #66c0f4; }
+        .social-btn.steam:hover { background: rgba(102, 192, 244, 0.22); border-color: #66c0f4; box-shadow: 0 0 18px rgba(102, 192, 244, 0.45); }
+
+        .social-btn.xbox i { color: #107C41; }
+        .social-btn.xbox:hover { background: rgba(16, 124, 65, 0.28); border-color: #22c55e; box-shadow: 0 0 18px rgba(34, 197, 94, 0.4); }
+
+        /* Footer Bar */
         .card-footer {
             display: flex;
             align-items: center;
-            gap: 6px;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
-            color: #666;
-            margin-top: 10px;
+            color: #9ca3af;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
             width: 100%;
-            justify-content: flex-start;
         }
 
-        /* Custom Cursor Fix */
+        .footer-stat {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .copy-discord {
+            background: rgba(88, 101, 242, 0.18);
+            border: 1px solid rgba(88, 101, 242, 0.45);
+            color: #c7d2fe;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .copy-discord:hover {
+            background: #5865F2;
+            color: #fff;
+        }
+
+        @media (max-width: 460px) {
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Custom Cursor */
         @media (pointer: fine) {
             * { cursor: none !important; }
         }
@@ -305,27 +415,26 @@
             left: 0;
             width: 8px;
             height: 8px;
-            background-color: #ffffff;
+            background-color: var(--neon-cyan);
             border-radius: 50%;
             pointer-events: none;
             z-index: 9999;
             transform: translate(-50%, -50%);
-            transition: opacity 0.15s ease;
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 12px var(--neon-cyan);
         }
 
         .cursor-trail {
             position: fixed;
             top: 0;
             left: 0;
-            width: 32px;
-            height: 32px;
-            border: 1px solid rgba(255, 255, 255, 0.4);
+            width: 34px;
+            height: 34px;
+            border: 1.5px solid rgba(99, 102, 241, 0.75);
             border-radius: 50%;
             pointer-events: none;
             z-index: 9998;
             transform: translate(-50%, -50%);
-            transition: transform 0.08s ease-out;
+            box-shadow: 0 0 14px rgba(99, 102, 241, 0.35);
         }
     </style>
 </head>
@@ -335,6 +444,7 @@
     <video class="bg-video" id="bg-video" autoplay loop muted playsinline>
         <source src="background.mp4" type="video/mp4">
     </video>
+    <div class="grid-overlay"></div>
     <div class="vignette"></div>
 
     <!-- Custom Cursor Elements -->
@@ -352,62 +462,93 @@
     <!-- Center Card -->
     <div class="container">
         <div class="card">
-            
+
+            <!-- Top HUD Banner -->
+            <div class="card-banner">
+                <span class="banner-pill"><span class="pulse-dot"></span> ONLINE</span>
+                <span class="banner-pill"><i class="fa-solid fa-location-dot"></i> EARTH</span>
+            </div>
+
+            <!-- Avatar -->
             <div class="avatar-wrapper">
                 <img src="https://i.ibb.co/L8G2Q5N/chopper.png" id="avatar-img" class="avatar-img" alt="Propro9 Avatar" onerror="this.src='https://cdn.discordapp.com/embed/avatars/0.png'">
-                <div class="status-dot" id="status-dot"></div>
             </div>
 
-            <h1 class="username">propro9</h1>
-            <p class="tagline">A person that is cool (i think)</p>
+            <div class="card-body">
+                <h1 class="username">propro9</h1>
+                <p class="tagline">A person that is cool (i think)</p>
 
-            <div class="location-badge">
-                <i class="fa-solid fa-location-dot"></i> Earth
-            </div>
-
-            <!-- Discord Presence Box -->
-            <div class="lanyard-box" id="lanyard-box">
-                <img src="https://i.ibb.co/L8G2Q5N/chopper.png" class="lanyard-avatar" id="lanyard-avatar">
-                <div class="lanyard-details">
-                    <div class="lanyard-header">
-                        <span id="lanyard-username">propro_9</span>
-                        <span class="blend-badge">✦ blend</span>
-                    </div>
-                    <div class="lanyard-sub" id="lanyard-activity">Loading presence...</div>
+                <!-- Badges -->
+                <div class="badge-row">
+                    <span class="badge cyan"><i class="fa-solid fa-gamepad"></i> GAMER</span>
+                    <span class="badge"><i class="fa-solid fa-code"></i> CREATOR</span>
+                    <span class="badge pink"><i class="fa-solid fa-bolt"></i> @propro_9</span>
                 </div>
-                <img src="" class="lanyard-art" id="lanyard-art" style="display:none;">
-            </div>
 
-            <!-- Glowing Social Icons Row -->
-            <div class="social-row">
-                <a href="https://discord.gg/VnDtuKUB9Q" target="_blank" class="social-icon discord" title="Discord"><i class="fa-brands fa-discord"></i></a>
-                <a href="https://www.youtube.com/@Propro_9" target="_blank" class="social-icon youtube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                <a href="https://open.spotify.com/user/31q7iqf6bscn5dklry5r4c2eedsi?si=dbb7fad9afde4013" target="_blank" class="social-icon spotify" title="Spotify"><i class="fa-brands fa-spotify"></i></a>
-                <a href="https://www.twitch.tv/propro_9" target="_blank" class="social-icon twitch" title="Twitch"><i class="fa-brands fa-twitch"></i></a>
-                <a href="https://www.patreon.com/cw/propro9" target="_blank" class="social-icon patreon" title="Patreon"><i class="fa-brands fa-patreon"></i></a>
-                <a href="https://propro-9.itch.io/" target="_blank" class="social-icon saul" title="Itch.io"><img src="https://i.imgur.com/8Q9Z5b3.png" alt="Saul" onerror="this.src='https://cdn.discordapp.com/embed/avatars/1.png'"></a>
-                <a href="https://steamcommunity.com/profiles/76561198770152072/" target="_blank" class="social-icon steam" title="Steam"><i class="fa-brands fa-steam"></i></a>
-                <a href="https://www.xbox.com/en-US/play/user/propro0909" target="_blank" class="social-icon xbox" title="Xbox"><i class="fa-brands fa-xbox"></i></a>
-            </div>
+                <div class="section-label">Connect &amp; Links</div>
 
-            <div class="card-footer">
-                <i class="fa-solid fa-eye"></i> <span id="views-count">0</span>
+                <!-- Labeled 2-Column Social Grid -->
+                <div class="social-grid">
+                    <a href="https://discord.gg/VnDtuKUB9Q" target="_blank" rel="noopener noreferrer" class="social-btn discord">
+                        <i class="fa-brands fa-discord"></i>
+                        <span>Discord</span>
+                        <small>JOIN</small>
+                    </a>
+                    <a href="https://www.youtube.com/@Propro_9" target="_blank" rel="noopener noreferrer" class="social-btn youtube">
+                        <i class="fa-brands fa-youtube"></i>
+                        <span>YouTube</span>
+                        <small>SUB</small>
+                    </a>
+                    <a href="https://open.spotify.com/user/31q7iqf6bscn5dklry5r4c2eedsi?si=dbb7fad9afde4013" target="_blank" rel="noopener noreferrer" class="social-btn spotify">
+                        <i class="fa-brands fa-spotify"></i>
+                        <span>Spotify</span>
+                        <small>PLAY</small>
+                    </a>
+                    <a href="https://www.twitch.tv/propro_9" target="_blank" rel="noopener noreferrer" class="social-btn twitch">
+                        <i class="fa-brands fa-twitch"></i>
+                        <span>Twitch</span>
+                        <small>LIVE</small>
+                    </a>
+                    <a href="https://www.patreon.com/cw/propro9" target="_blank" rel="noopener noreferrer" class="social-btn patreon">
+                        <i class="fa-brands fa-patreon"></i>
+                        <span>Patreon</span>
+                        <small>SUPPORT</small>
+                    </a>
+                    <a href="https://propro-9.itch.io/" target="_blank" rel="noopener noreferrer" class="social-btn saul">
+                        <img src="https://i.imgur.com/8Q9Z5b3.png" alt="Itch.io" onerror="this.src='https://cdn.discordapp.com/embed/avatars/1.png'">
+                        <span>Itch.io</span>
+                        <small>GAMES</small>
+                    </a>
+                    <a href="https://steamcommunity.com/profiles/76561198770152072/" target="_blank" rel="noopener noreferrer" class="social-btn steam">
+                        <i class="fa-brands fa-steam"></i>
+                        <span>Steam</span>
+                        <small>ADD</small>
+                    </a>
+                    <a href="https://www.xbox.com/en-US/play/user/propro0909" target="_blank" rel="noopener noreferrer" class="social-btn xbox">
+                        <i class="fa-brands fa-xbox"></i>
+                        <span>Xbox</span>
+                        <small>PROFILE</small>
+                    </a>
+                </div>
+
+                <!-- Footer -->
+                <div class="card-footer">
+                    <span class="footer-stat"><i class="fa-solid fa-eye"></i> <span id="views-count">0</span> VIEWS</span>
+                    <button class="copy-discord" id="copy-discord"><i class="fa-brands fa-discord"></i> Copy: propro_9</button>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        // DISCORD USER ID
-        const DISCORD_ID = "1223079178677780492";
-
         // Video Audio Toggle
         const bgVideo = document.getElementById('bg-video');
         const audioBtn = document.getElementById('audio-toggle');
-        
+
         audioBtn.addEventListener('click', () => {
             bgVideo.muted = !bgVideo.muted;
-            audioBtn.innerHTML = bgVideo.muted 
-                ? '<i class="fa-solid fa-volume-xmark"></i>' 
+            audioBtn.innerHTML = bgVideo.muted
+                ? '<i class="fa-solid fa-volume-xmark"></i>'
                 : '<i class="fa-solid fa-volume-high"></i>';
         });
 
@@ -418,10 +559,20 @@
             "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
         ];
         document.getElementById('random-video').addEventListener('click', () => {
-            window.open(randomVideos[Math.floor(Math.random() * randomVideos.length)], '_blank');
+            window.open(randomVideos[Math.floor(Math.random() * randomVideos.length)], '_blank', 'noopener,noreferrer');
         });
 
-        // Fixed Custom Cursor Logic
+        // Copy Discord Username
+        const copyBtn = document.getElementById('copy-discord');
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText('propro_9');
+            copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+            setTimeout(() => {
+                copyBtn.innerHTML = '<i class="fa-brands fa-discord"></i> Copy: propro_9';
+            }, 2000);
+        });
+
+        // Custom Cursor Logic
         const cursorDot = document.getElementById('cursor-dot');
         const cursorTrail = document.getElementById('cursor-trail');
 
@@ -446,52 +597,11 @@
         }
         animateCursor();
 
-        // Fetch Discord Presence via Lanyard API
-        async function fetchLanyard() {
-            try {
-                const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
-                const { data } = await res.json();
-                if (!data) return;
-
-                // Status Dot
-                const statusDot = document.getElementById('status-dot');
-                statusDot.className = `status-dot ${data.discord_status}`;
-
-                // Avatar
-                if (data.discord_user.avatar) {
-                    const avatarUrl = `https://cdn.discordapp.com/avatars/${DISCORD_ID}/${data.discord_user.avatar}.png?size=256`;
-                    document.getElementById('avatar-img').src = avatarUrl;
-                    document.getElementById('lanyard-avatar').src = avatarUrl;
-                }
-
-                // Spotify or Game Activity
-                const activityElem = document.getElementById('lanyard-activity');
-                const artElem = document.getElementById('lanyard-art');
-
-                if (data.listening_to_spotify) {
-                    activityElem.innerHTML = `Listening to <strong>${data.spotify.song}</strong> by ${data.spotify.artist}`;
-                    artElem.src = data.spotify.album_art_url;
-                    artElem.style.display = 'block';
-                } else if (data.activities && data.activities.length > 0) {
-                    const game = data.activities.find(a => a.type === 0);
-                    if (game) {
-                        activityElem.innerHTML = `Playing <strong>${game.name}</strong>`;
-                        artElem.style.display = 'none';
-                    } else {
-                        activityElem.innerHTML = `Offline / Chilling`;
-                        artElem.style.display = 'none';
-                    }
-                } else {
-                    activityElem.innerHTML = `Offline / Chilling`;
-                    artElem.style.display = 'none';
-                }
-            } catch (err) {
-                console.error("Lanyard error:", err);
-            }
-        }
-
-        fetchLanyard();
-        setInterval(fetchLanyard, 10000); // refresh every 10s
+        // Local View Counter
+        const viewsElem = document.getElementById('views-count');
+        const visitCount = Number(localStorage.getItem('propro9_visits') || 0) + 1;
+        localStorage.setItem('propro9_visits', visitCount);
+        viewsElem.textContent = visitCount;
     </script>
 </body>
 </html>
