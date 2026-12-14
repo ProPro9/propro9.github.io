@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+  schedule:
+    - cron: "0 */3 * * *"   # refresh content every 3 hours (UTC)
   workflow_dispatch:
 
 permissions:
@@ -26,6 +28,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch latest videos and posts
+        run: node scripts/fetch.js
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
