@@ -10,277 +10,380 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-    <style>
-        :root {
-                    --navy: #0a1a3a;
-                    --blue: #1e6fd9;
-                    --mid-blue: #4ea8ff;
-                    --sky: #7fd3ff;
-                    --ink: #eaf6ff;
-                    --panel: rgba(8, 20, 48, 0.92);
-                    --edge: #4ea8ff;
-                }
+<style>
+    :root {
+        --navy: #0a1a3a;
+        --blue: #1e6fd9;
+        --mid-blue: #4ea8ff;
+        --sky: #7fd3ff;
+        --ink: #eaf6ff;
+        --panel: rgba(8, 20, 48, 0.92);
+        --win-bg: #10244d;
+        --bevel-hi: #7fd3ff;
+        --bevel-lo: #040b1a;
+        --bevel-mid: #1a3b7a;
+    }
 
-                * {
-                    box-sizing: border-box;
-                }
+    * {
+        box-sizing: border-box;
+    }
 
-        html, body {
-            margin: 0;
-            min-height: 100%;
-        }
+    html, body {
+        margin: 0;
+        min-height: 100%;
+    }
 
+    body {
+        font-family: "VT323", monospace;
+        font-size: 22px;
+        color: var(--ink);
+        background: var(--navy);
+        min-height: 100vh;
+        padding: 24px 16px 32px;
+        position: relative;
+    }
+
+    #wave {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        image-rendering: pixelated;
+    }
+
+    body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+            to bottom,
+            rgba(0,0,0,0) 0px,
+            rgba(0,0,0,0) 2px,
+            rgba(0,0,0,0.12) 3px,
+            rgba(0,0,0,0) 4px
+        );
+        z-index: -1;
+    }
+
+    .page {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        font-family: "Press Start 2P", monospace;
+        font-size: clamp(16px, 3.5vw, 30px);
+        text-align: center;
+        margin: 8px 0 28px;
+        color: var(--ink);
+        text-shadow: 4px 4px 0 var(--navy), 6px 6px 0 #000;
+    }
+
+    .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+    }
+
+    /* Classic 90s Raised Window Panel */
+    .panel {
+        background: var(--panel);
+        padding: 16px;
+        border-top: 3px solid var(--bevel-hi);
+        border-left: 3px solid var(--bevel-hi);
+        border-right: 3px solid var(--bevel-lo);
+        border-bottom: 3px solid var(--bevel-lo);
+        box-shadow:
+            inset 1px 1px 0 #b8e6ff,
+            inset -1px -1px 0 var(--bevel-mid),
+            5px 5px 0 #000;
+    }
+
+    /* Classic Title Bar Strip for Panel Headings */
+    .panel h2 {
+        font-family: "Press Start 2P", monospace;
+        font-size: 10px;
+        color: #ffffff;
+        background: linear-gradient(90deg, #092154, var(--blue));
+        padding: 6px 8px;
+        margin: -4px -4px 14px;
+        line-height: 1.5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid var(--bevel-hi);
+        border-left: 1px solid var(--bevel-hi);
+        border-right: 1px solid var(--bevel-lo);
+        border-bottom: 1px solid var(--bevel-lo);
+    }
+
+    .panel h2::after {
+        content: "_ □ X";
+        font-family: "VT323", monospace;
+        font-size: 14px;
+        letter-spacing: 2px;
+        background: var(--win-bg);
+        color: var(--ink);
+        padding: 0 4px;
+        margin-left: 8px;
+        border-top: 1px solid var(--bevel-hi);
+        border-left: 1px solid var(--bevel-hi);
+        border-right: 1px solid var(--bevel-lo);
+        border-bottom: 1px solid var(--bevel-lo);
+    }
+
+    .profile {
+        text-align: center;
+    }
+
+    /* Sunken Avatar Frame */
+    .avatar {
+        width: 112px;
+        height: 112px;
+        margin: 0 auto 14px;
+        background: var(--blue);
+        image-rendering: pixelated;
+        object-fit: cover;
+        display: block;
+        border-top: 3px solid var(--bevel-lo);
+        border-left: 3px solid var(--bevel-lo);
+        border-right: 3px solid var(--bevel-hi);
+        border-bottom: 3px solid var(--bevel-hi);
+        box-shadow: inset 1px 1px 0 #000;
+    }
+
+    .profile .name {
+        font-family: "Press Start 2P", monospace;
+        font-size: 14px;
+        margin: 0 0 6px;
+    }
+
+    .profile .tagline {
+        color: var(--sky);
+        margin: 0 0 14px;
+    }
+
+    .profile .bio {
+        text-align: left;
+        margin: 0 0 16px;
+        line-height: 1.2;
+    }
+
+    .links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 8px;
+    }
+
+    /* 90s Beveled Sidebar Links */
+    .links a {
+        display: block;
+        padding: 8px 10px;
+        background: var(--win-bg);
+        color: var(--ink);
+        text-decoration: none;
+        border-top: 2px solid var(--bevel-hi);
+        border-left: 2px solid var(--bevel-hi);
+        border-right: 2px solid var(--bevel-lo);
+        border-bottom: 2px solid var(--bevel-lo);
+        box-shadow: 2px 2px 0 #000;
+    }
+
+    .links a:hover {
+        background: var(--blue);
+        color: #fff;
+    }
+
+    .links a:active {
+        border-top: 2px solid var(--bevel-lo);
+        border-left: 2px solid var(--bevel-lo);
+        border-right: 2px solid var(--bevel-hi);
+        border-bottom: 2px solid var(--bevel-hi);
+        box-shadow: none;
+        transform: translate(1px, 1px);
+    }
+
+    .videos {
+        display: grid;
+        gap: 14px;
+    }
+
+    /* Sunken Video Frame */
+    .video iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        display: block;
+        border-top: 3px solid var(--bevel-lo);
+        border-left: 3px solid var(--bevel-lo);
+        border-right: 3px solid var(--bevel-hi);
+        border-bottom: 3px solid var(--bevel-hi);
+        box-shadow: inset 1px 1px 0 #000;
+    }
+
+    .video p {
+        margin: 6px 0 0;
+        color: var(--sky);
+    }
+
+    /* Embossed 90s Divider Between Posts */
+    .post {
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--bevel-hi);
+        box-shadow: 0 1px 0 var(--bevel-lo);
+    }
+
+    .post:last-child {
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border-bottom: none;
+        box-shadow: none;
+    }
+
+    .post-text {
+        margin: 0 0 8px;
+        line-height: 1.2;
+    }
+
+    /* Sunken Post Image */
+    .post-img {
+        width: 100%;
+        max-height: 220px;
+        object-fit: cover;
+        display: block;
+        margin-bottom: 6px;
+        border-top: 3px solid var(--bevel-lo);
+        border-left: 3px solid var(--bevel-lo);
+        border-right: 3px solid var(--bevel-hi);
+        border-bottom: 3px solid var(--bevel-hi);
+        box-shadow: inset 1px 1px 0 #000;
+    }
+
+    .post a:hover .post-img {
+        border-top-color: #fff;
+        border-left-color: #fff;
+    }
+
+    .post-date {
+        color: var(--sky);
+        font-size: 18px;
+    }
+
+    .buttons-title {
+        font-family: "Press Start 2P", monospace;
+        font-size: 13px;
+        color: var(--ink);
+        text-align: center;
+        text-shadow: 3px 3px 0 var(--navy), 5px 5px 0 #000;
+        margin: 34px 0 16px;
+    }
+
+    .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 0;
+    }
+
+    .buttons a {
+        --btn-color: var(--mid-blue);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 176px;
+        height: 62px;
+        padding: 0;
+        border-top: 3px solid var(--btn-color);
+        border-left: 3px solid var(--btn-color);
+        border-right: 3px solid var(--bevel-lo);
+        border-bottom: 3px solid var(--bevel-lo);
+        box-shadow: 3px 3px 0 #000;
+        background: var(--win-bg);
+        color: var(--btn-color);
+        text-decoration: none;
+        font-family: "Press Start 2P", monospace;
+        font-size: 8px;
+        line-height: 1.3;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .buttons a:hover {
+        background: var(--btn-color);
+        color: var(--navy);
+    }
+
+    .buttons a:active {
+        border-top: 3px solid var(--bevel-lo);
+        border-left: 3px solid var(--bevel-lo);
+        border-right: 3px solid var(--btn-color);
+        border-bottom: 3px solid var(--btn-color);
+        box-shadow: none;
+        transform: translate(1px, 1px);
+    }
+
+    .buttons img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    @media (max-width: 900px) {
         body {
-            font-family: "VT323", monospace;
-            font-size: 22px;
-            color: var(--ink);
-            background: var(--navy);
-            min-height: 100vh;
-            padding: 24px 16px 32px;
-            position: relative;
-        }
-
-        #wave {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            image-rendering: pixelated;
-        }
-
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            background: repeating-linear-gradient(
-                to bottom,
-                rgba(0,0,0,0) 0px,
-                rgba(0,0,0,0) 2px,
-                rgba(0,0,0,0.12) 3px,
-                rgba(0,0,0,0) 4px
-            );
-            z-index: -1;
-        }
-
-        .page {
-            max-width: 1200px;
-            margin: 0 auto;
+            font-size: 16px;
+            padding: 12px 8px 24px;
         }
 
         h1 {
-            font-family: "Press Start 2P", monospace;
-            font-size: clamp(16px, 3.5vw, 30px);
-            text-align: center;
-            margin: 8px 0 28px;
-            color: var(--ink);
-            text-shadow: 4px 4px 0 var(--navy), 6px 6px 0 #000;
+            font-size: 14px;
+            margin-bottom: 16px;
         }
 
         .layout {
-            display: grid;
-            grid-template-columns: 1fr minmax(260px, 420px) 1fr;
-            gap: 20px;
-            align-items: start;
+            gap: 10px;
         }
 
         .panel {
-            background: var(--panel);
-            border: 4px solid var(--edge);
-            box-shadow: 6px 6px 0 #000;
-            padding: 18px;
+            padding: 8px;
         }
 
         .panel h2 {
-            font-family: "Press Start 2P", monospace;
-            font-size: 12px;
-            color: var(--sky);
-            margin: 0 0 14px;
-            line-height: 1.6;
+            font-size: 7px;
+            padding: 4px 5px;
         }
 
-        .profile {
-            text-align: center;
+        .panel h2::after {
+            display: none;
         }
 
         .avatar {
-            width: 112px;
-            height: 112px;
-            margin: 0 auto 14px;
-            border: 4px solid var(--sky);
-            background: var(--blue);
-            image-rendering: pixelated;
-            object-fit: cover;
-            display: block;
+            width: 64px;
+            height: 64px;
         }
 
         .profile .name {
-            font-family: "Press Start 2P", monospace;
-            font-size: 14px;
-            margin: 0 0 6px;
-        }
-
-        .profile .tagline {
-            color: var(--sky);
-            margin: 0 0 14px;
-        }
-
-        .profile .bio {
-            text-align: left;
-            margin: 0 0 16px;
-            line-height: 1.2;
-        }
-
-        .links {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: grid;
-            gap: 8px;
-        }
-
-        .links a {
-            display: block;
-            padding: 8px 10px;
-            background: var(--blue);
-            color: #fff;
-            text-decoration: none;
-            border: 3px solid var(--navy);
-            box-shadow: 3px 3px 0 #000;
-            transition: transform 0.1s steps(2);
-        }
-
-        .links a:hover {
-            transform: translate(-2px, -2px);
-            background: var(--sky);
-            color: var(--navy);
-        }
-
-        .videos {
-            display: grid;
-            gap: 14px;
-        }
-
-        .video iframe {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border: 3px solid var(--navy);
-            display: block;
-        }
-
-        .video p {
-            margin: 6px 0 0;
-            color: var(--sky);
-        }
-
-        .post {
-            padding-bottom: 12px;
-            margin-bottom: 12px;
-            border-bottom: 2px solid rgba(127, 211, 255, 0.25);
-        }
-
-        .post:last-child {
-            padding-bottom: 0;
-            margin-bottom: 0;
-            border-bottom: none;
-        }
-
-        .post-text {
-            margin: 0 0 8px;
-            line-height: 1.2;
-        }
-
-        .post-img {
-            width: 100%;
-            max-height: 220px;
-            object-fit: cover;
-            border: 3px solid var(--navy);
-            display: block;
-            margin-bottom: 6px;
-            transition: transform 0.1s steps(2), border-color 0.1s steps(2);
-        }
-
-        .post a:hover .post-img {
-            border-color: var(--sky);
-            transform: translate(-2px, -2px);
-        }
-
-        .post-date {
-            color: var(--sky);
-            font-size: 18px;
-        }
-        .buttons-title {
-            font-family: "Press Start 2P", monospace;
-            font-size: 13px;
-            color: var(--ink);
-            text-align: center;
-            text-shadow: 3px 3px 0 var(--navy), 5px 5px 0 #000;
-            margin: 34px 0 16px;
-        }
-
-        .buttons {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 0;
+            font-size: 9px;
         }
 
         .buttons a {
-            --btn-color: var(--mid-blue);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 176px;
-            height: 62px;
-            padding: 0;
-            border: 3px solid var(--btn-color);
-            box-shadow: 4px 4px 0 #000;
-            background: var(--navy);
-            color: var(--btn-color);
-            text-decoration: none;
-            font-family: "Press Start 2P", monospace;
-            font-size: 8px;
-            line-height: 1.3;
-            text-align: center;
-            overflow: hidden;
-            transition: transform 0.1s steps(2);
+            width: 110px;
+            height: 39px;
+            font-size: 6px;
         }
+    }
 
-        .buttons a:hover {
-            transform: translate(-2px, -2px);
-            background: var(--btn-color);
-            color: var(--navy);
+    @media (prefers-reduced-motion: reduce) {
+        #wave {
+            display: none;
         }
-
-        .buttons img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        @media (max-width: 900px) {
-            .layout {
-                grid-template-columns: 1fr;
-            }
-
-            .videos {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        @media (max-width: 560px) {
-            .videos {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            #wave {
-                display: none;
-            }
-        }
+    }
     </style>
 </head>
 <body>
