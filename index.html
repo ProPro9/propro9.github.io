@@ -1,362 +1,432 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name</title>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-  <link rel="icon" href="favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png"> <!-- 180x180, optional -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Propro9's personal site: devlogs, rhythm game clips, community posts, and links.">
+    <title>Propro9's website or sm</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <style>
-    :root {
-      --navy: #0a1a3a;
-      --blue: #1e6fd9;
-      --sky: #7fd3ff;
-      --ink: #eaf6ff;
-      --panel: rgba(8, 20, 48, 0.88);
-      --edge: #7fd3ff;
-    }
+    <style>
+        :root {
+            --navy: #0a1a3a;
+            --blue: #1e6fd9;
+            --sky: #7fd3ff;
+            --ink: #eaf6ff;
+            --panel: rgba(8, 20, 48, 0.88);
+            --edge: #7fd3ff;
+        }
 
-    * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
-    html, body { margin: 0; min-height: 100%; }
+        html, body {
+            margin: 0;
+            min-height: 100%;
+        }
 
-    body {
-      font-family: "VT323", monospace;
-      font-size: 22px;
-      color: var(--ink);
-      background: var(--navy);
-      min-height: 100vh;
-      padding: 24px 16px 32px;
-      position: relative;
-    }
+        body {
+            font-family: "VT323", monospace;
+            font-size: 22px;
+            color: var(--ink);
+            background: var(--navy);
+            min-height: 100vh;
+            padding: 24px 16px 32px;
+            position: relative;
+        }
 
-    /* Animated wavy checkerboard background */
-    #wave {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -2;
-      image-rendering: pixelated;
-    }
+        #wave {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            image-rendering: pixelated;
+        }
 
-    /* Scanlines */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px,
-        rgba(0,0,0,0.12) 3px, rgba(0,0,0,0) 4px);
-      z-index: -1;
-    }
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(0,0,0,0) 0px,
+                rgba(0,0,0,0) 2px,
+                rgba(0,0,0,0.12) 3px,
+                rgba(0,0,0,0) 4px
+            );
+            z-index: -1;
+        }
 
-    .page {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
-    h1 {
-      font-family: "Press Start 2P", monospace;
-      font-size: clamp(16px, 3.5vw, 30px);
-      text-align: center;
-      margin: 8px 0 28px;
-      color: var(--ink);
-      text-shadow: 4px 4px 0 var(--navy), 6px 6px 0 #000;
-    }
+        h1 {
+            font-family: "Press Start 2P", monospace;
+            font-size: clamp(16px, 3.5vw, 30px);
+            text-align: center;
+            margin: 8px 0 28px;
+            color: var(--ink);
+            text-shadow: 4px 4px 0 var(--navy), 6px 6px 0 #000;
+        }
 
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr minmax(260px, 420px) 1fr;
-      gap: 20px;
-      align-items: start;
-    }
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr minmax(260px, 420px) 1fr;
+            gap: 20px;
+            align-items: start;
+        }
 
-    .panel {
-      background: var(--panel);
-      border: 4px solid var(--edge);
-      box-shadow: 6px 6px 0 #000;
-      padding: 18px;
-    }
+        .panel {
+            background: var(--panel);
+            border: 4px solid var(--edge);
+            box-shadow: 6px 6px 0 #000;
+            padding: 18px;
+        }
 
-    .panel h2 {
-      font-family: "Press Start 2P", monospace;
-      font-size: 12px;
-      color: var(--sky);
-      margin: 0 0 14px;
-      line-height: 1.6;
-    }
+        .panel h2 {
+            font-family: "Press Start 2P", monospace;
+            font-size: 12px;
+            color: var(--sky);
+            margin: 0 0 14px;
+            line-height: 1.6;
+        }
 
-    /* Center profile */
-    .profile { text-align: center; }
+        .profile {
+            text-align: center;
+        }
 
-    .avatar {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 14px;
-      border: 4px solid var(--sky);
-      background: var(--blue);
-      image-rendering: pixelated;
-      object-fit: cover;
-      display: block;
-    }
+        .avatar {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 14px;
+            border: 4px solid var(--sky);
+            background: var(--blue);
+            image-rendering: pixelated;
+            object-fit: cover;
+            display: block;
+        }
 
-    .profile .name {
-      font-family: "Press Start 2P", monospace;
-      font-size: 14px;
-      margin: 0 0 6px;
-    }
+        .profile .name {
+            font-family: "Press Start 2P", monospace;
+            font-size: 14px;
+            margin: 0 0 6px;
+        }
 
-    .profile .tagline {
-      color: var(--sky);
-      margin: 0 0 14px;
-    }
+        .profile .tagline {
+            color: var(--sky);
+            margin: 0 0 14px;
+        }
 
-    .profile .bio {
-      text-align: left;
-      margin: 0 0 16px;
-      line-height: 1.2;
-    }
+        .profile .bio {
+            text-align: left;
+            margin: 0 0 16px;
+            line-height: 1.2;
+        }
 
-    .links {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      gap: 8px;
-    }
+        .links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 8px;
+        }
 
-    .links a {
-      display: block;
-      padding: 8px 10px;
-      background: var(--blue);
-      color: #fff;
-      text-decoration: none;
-      border: 3px solid var(--navy);
-      box-shadow: 3px 3px 0 #000;
-      transition: transform 0.1s steps(2);
-    }
+        .links a {
+            display: block;
+            padding: 8px 10px;
+            background: var(--blue);
+            color: #fff;
+            text-decoration: none;
+            border: 3px solid var(--navy);
+            box-shadow: 3px 3px 0 #000;
+            transition: transform 0.1s steps(2);
+        }
 
-    .links a:hover {
-      transform: translate(-2px, -2px);
-      background: var(--sky);
-      color: var(--navy);
-    }
+        .links a:hover {
+            transform: translate(-2px, -2px);
+            background: var(--sky);
+            color: var(--navy);
+        }
 
-    /* Side video lists */
-    .videos { display: grid; gap: 14px; }
+        .videos {
+            display: grid;
+            gap: 14px;
+        }
 
-    .video iframe {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 3px solid var(--navy);
-      display: block;
-    }
+        .video iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: 3px solid var(--navy);
+            display: block;
+        }
 
-    .video p {
-      margin: 6px 0 0;
-      color: var(--sky);
-    }
+        .video p {
+            margin: 6px 0 0;
+            color: var(--sky);
+        }
 
-    /* Bottom buttons */
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 32px;
-    }
+        .post {
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 2px solid rgba(127, 211, 255, 0.25);
+        }
 
-    .buttons a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 150px;
-      height: 46px;
-      background: var(--navy);
-      color: var(--sky);
-      border: 3px solid var(--sky);
-      box-shadow: 4px 4px 0 #000;
-      text-decoration: none;
-      font-family: "Press Start 2P", monospace;
-      font-size: 9px;
-      text-align: center;
-      transition: transform 0.1s steps(2);
-    }
+        .post:last-child {
+            padding-bottom: 0;
+            margin-bottom: 0;
+            border-bottom: none;
+        }
 
-    .buttons a:hover {
-      transform: translate(-3px, -3px);
-      background: var(--sky);
-      color: var(--navy);
-    }
+        .post-text {
+            margin: 0 0 8px;
+            line-height: 1.2;
+        }
 
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-      .videos { grid-template-columns: 1fr 1fr; }
-    }
+        .post-img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border: 3px solid var(--navy);
+            display: block;
+            margin-bottom: 6px;
+            transition: transform 0.1s steps(2), border-color 0.1s steps(2);
+        }
 
-    @media (max-width: 560px) {
-      .videos { grid-template-columns: 1fr; }
-    }
+        .post a:hover .post-img {
+            border-color: var(--sky);
+            transform: translate(-2px, -2px);
+        }
 
-    @media (prefers-reduced-motion: reduce) {
-      #wave { display: none; }
-    }
-  </style>
+        .post-date {
+            color: var(--sky);
+            font-size: 18px;
+        }
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 28px;
+        }
+
+        .buttons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 176px;
+            height: 62px;
+            padding: 0;
+            border: 2px solid var(--sky);
+            box-shadow: 3px 3px 0 #000;
+            background: var(--navy);
+            color: var(--sky);
+            text-decoration: none;
+            font-family: "Press Start 2P", monospace;
+            font-size: 8px;
+            line-height: 1.2;
+            text-align: center;
+            overflow: hidden;
+            transition: transform 0.1s steps(2);
+        }
+
+        .buttons a:hover {
+            transform: translate(-2px, -2px);
+            background: var(--sky);
+            color: var(--navy);
+        }
+
+        .buttons img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            image-rendering: pixelated;
+        }
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .videos {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .videos {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #wave {
+                display: none;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <canvas id="wave"></canvas>
+    <canvas id="wave"></canvas>
 
-  <div class="page">
-    <h1>YOUR NAME</h1>
+    <div class="page">
+        <h1>PROPRO9</h1>
 
-    <div class="layout">
+        <div class="layout">
+            <aside class="panel">
+                <h2>PAST VIDEOS</h2>
+                <div class="videos" id="videos-list">
+                    <div class="video">
+                        <iframe src="https://www.youtube.com/embed/Q7m-EyPIkv0" title="Devlog no. 2 | The paper in action" loading="lazy" allowfullscreen></iframe>
+                        <p>Devlog no. 2</p>
+                    </div>
+                    <div class="video">
+                        <iframe src="https://www.youtube.com/embed/W4bo5ok1FfQ" title="Rush E | No arrow and Super fast modifiers, Expert +" loading="lazy" allowfullscreen></iframe>
+                        <p>Rush E but beatsaber i guess</p>
+                    </div>
+                </div>
+            </aside>
 
-      <!-- Left: past videos -->
-      <aside class="panel">
-        <h2>PAST VIDEOS</h2>
-        <div class="videos">
-          <div class="video">
-            <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" title="Video 1" allowfullscreen loading="lazy"></iframe>
-            <p>Video title one</p>
-          </div>
-          <div class="video">
-            <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" title="Video 2" allowfullscreen loading="lazy"></iframe>
-            <p>Video title two</p>
-          </div>
+            <main class="panel profile">
+                <img class="avatar" src="avatar.png" alt="Propro9 avatar" onerror="this.style.background='#1e6fd9'; this.removeAttribute('src');">
+                <p class="name">Propro9</p>
+                <p class="tagline">creator / developer / random person</p>
+                <p class="bio">
+                    I am a person that likes to do the most random SHIT when im bored
+                    I also am sacrificing 50GB to Unreal Engine
+                </p>
+                <ul class="links">
+                    <li><a href="https://www.youtube.com/@Propro_9" target="_blank" rel="noopener">YouTube</a></li>
+                    <li><a href="https://www.twitch.tv/propro_9" target="_blank" rel="noopener">Twitch</a></li>
+                    <li><a href="https://discord.gg/6VHH3KFMTJ" target="_blank" rel="noopener">Discord Server</a></li>
+                </ul>
+            </main>
+
+            <aside class="panel posts" id="community-posts">
+                <h2>COMMUNITY POSTS</h2>
+                <div id="posts-list">
+                    <div class="post">
+                        <p class="post-text">Spamton G. Spamton and that Tenna dude</p>
+                        <a href="https://youtube.com/post/UgkxH5NOe2AyKZPukSQy3fwA-wq3_dDj1HnH?si=zBmbWk7AQjWn7LtQ" target="_blank" rel="noopener">
+                            <img class="post-img" src="images/post1.png" alt="Spamton G. Spamton and Tenna post" onerror="this.style.display='none';">
+                        </a>
+                        <small class="post-date">2026-12-14</small>
+                    </div>
+                    <div class="post">
+                        <p class="post-text">Lil' Princess</p>
+                        <a href="https://youtube.com/post/Ugkx_dpcWmdZtr-Tm7hyA-t-MnaRo_XsYswD?si=6EaU4je6BwkJ4DPG" target="_blank" rel="noopener">
+                            <img class="post-img" src="images/post2.png" alt="Lil' Princess post" onerror="this.style.display='none';">
+                        </a>
+                        <small class="post-date">2026-12-7</small>
+                    </div>
+                </div>
+            </aside>
         </div>
-      </aside>
 
-      <!-- Center: profile and links -->
-      <main class="panel profile">
-        <img class="avatar" src="avatar.png" alt="Your avatar" onerror="this.style.background='#1e6fd9'; this.removeAttribute('src');">
-        <p class="name">Your Name</p>
-        <p class="tagline">creator / developer / whatever</p>
-        <p class="bio">
-          Write a short bio here. What you make, what you're into,
-          and what people can expect from your channels.
-        </p>
-        <ul class="links">
-          <li><a href="https://discord.com/users/YOURID" target="_blank" rel="noopener">Discord</a></li>
-          <li><a href="https://www.youtube.com/@yourchannel" target="_blank" rel="noopener">YouTube</a></li>
-          <li><a href="https://www.twitch.tv/yourname" target="_blank" rel="noopener">Twitch</a></li>
-          <li><a href="https://discord.gg/yourinvite" target="_blank" rel="noopener">Discord Server</a></li>
-        </ul>
-      </main>
-
-      <!-- Right: past videos -->
-      <aside class="panel">
-        <h2>PAST VIDEOS</h2>
-        <div class="videos">
-          <div class="video">
-            <iframe src="https://www.youtube.com/embed/Q7m-EyPIkv0?si=GGh83XTc8UppCV5k" title="Video 3" allowfullscreen loading="lazy"></iframe>
-            <p>Video title three</p>
-          </div>
-          <div class="video">
-            <iframe src="https://www.youtube.com/embed/VIDEO_ID_4" title="Video 4" allowfullscreen loading="lazy"></iframe>
-            <p>Video title four</p>
-          </div>
-        </div>
-      </aside>
-
+        <nav class="buttons">
+            <a href="https://zagawee.com/" title="cool person" target="_blank" rel="noopener">
+                <img src="images/btn-zagawee.png" alt="Zagawee" onerror="this.replaceWith(document.createTextNode('ZAGAWEE'))">
+            </a>
+            <a href="https://store.steampowered.com/app/1989270/Slay_the_Princess_The_Pristine_Cut/" title="PEAK game" target="_blank" rel="noopener">
+                <img src="images/btn-stp.png" alt="Slay the Princess" onerror="this.replaceWith(document.createTextNode('SLAY THE PRINCESS'))">
+            </a>
+            <a href="https://www.youtube.com/shorts/LBzvOgTJTrQ" title="Honestly i have no idea" target="_blank" rel="noopener">
+                <img src="images/btn-mystery.png" alt="Mystery video" onerror="this.replaceWith(document.createTextNode('???'))">
+            </a>
+            <!-- Optional 4th & 5th buttons (delete these two if you just want the 3 above) -->
+            <a href="https://deltarune.com/" title="Deltarune" target="_blank" rel="noopener">
+                <img src="images/btn-deltarune.png" alt="Deltarune" onerror="this.replaceWith(document.createTextNode('DELTARUNE'))">
+            </a>
+            <a href="https://github.com/" title="GitHub" target="_blank" rel="noopener">
+                <img src="images/btn-github.png" alt="GitHub" onerror="this.replaceWith(document.createTextNode('GITHUB'))">
+            </a>
+        </nav>
     </div>
 
-    <!-- Bottom: five buttons -->
-    <nav class="buttons">
-      <a href="#" target="_blank" rel="noopener">Link 1</a>
-      <a href="#" target="_blank" rel="noopener">Link 2</a>
-      <a href="#" target="_blank" rel="noopener">Link 3</a>
-      <a href="#" target="_blank" rel="noopener">Link 4</a>
-      <a href="#" target="_blank" rel="noopener">Link 5</a>
-    </nav>
-  </div>
+    <script>
+        const SPEED = 0.5;
+        const PIXEL = 4;
+        const CELL = 12;
+        const WAVE = 0.03;
+        const OVERLAY = "rgba(10, 26, 58, 0.35)";
 
-<script>
-  // ===== SETTINGS =====
-  const SPEED = 0.5;   // lower = slower (try 0.1 to 0.5)
-  const PIXEL = 4;      // size of one "pixel" on screen
-  const CELL = 12;      // checker cell size in art pixels
-  const WAVE = 0.03;    // wave strength (fraction of height)
-  const OVERLAY = "rgba(10, 26, 58, 0.35)"; // dims the bg; set to "rgba(0,0,0,0)" for none
+        const LIGHT_COLORS = ["#eaf6ff"];
+        const DARK_COLORS  = ["#0a1a3a", "#1e6fd9"];
 
-  // Add or remove colors here. Each checker square picks one at random (stable per cell).
-  const LIGHT_COLORS = ["#eaf6ff"];
-  const DARK_COLORS  = ["#0a1a3a", "#1e6fd9"];
+        const canvas = document.getElementById("wave");
+        const ctx = canvas.getContext("2d");
+        let w, h, lowW, lowH, low;
 
-  // ===== SETUP =====
-  const canvas = document.getElementById("wave");
-  const ctx = canvas.getContext("2d");
-  let w, h, lowW, lowH, low;
+        const hexToRgb = hex => {
+            const n = parseInt(hex.slice(1), 16);
+            return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        };
+        const LIGHT_RGB = LIGHT_COLORS.map(hexToRgb);
+        const DARK_RGB  = DARK_COLORS.map(hexToRgb);
 
-  const hexToRgb = hex => {
-    const n = parseInt(hex.slice(1), 16);
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  };
-  const LIGHT_RGB = LIGHT_COLORS.map(hexToRgb);
-  const DARK_RGB  = DARK_COLORS.map(hexToRgb);
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+            lowW = Math.ceil(w / PIXEL);
+            lowH = Math.ceil(h / PIXEL);
+            low = document.createElement("canvas");
+            low.width = lowW;
+            low.height = lowH;
+        }
 
-  function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-    lowW = Math.ceil(w / PIXEL);
-    lowH = Math.ceil(h / PIXEL);
-    low = document.createElement("canvas");
-    low.width = lowW;
-    low.height = lowH;
-  }
+        function draw(t) {
+            const lctx = low.getContext("2d");
+            const img = lctx.createImageData(lowW, lowH);
+            const data = img.data;
 
-  function draw(t) {
-    const lctx = low.getContext("2d");
-    const img = lctx.createImageData(lowW, lowH);
-    const data = img.data;
+            const amp = lowH * WAVE;
+            const time = (t / 900) * SPEED;
 
-    const amp = lowH * WAVE;
-    const time = (t / 900) * SPEED;
+            for (let y = 0; y < lowH; y++) {
+                for (let x = 0; x < lowW; x++) {
+                    const wy = Math.sin(x / 22 + time) * amp + Math.sin(x / 9 - time * 1.3) * amp * 0.25;
+                    const wx = Math.sin(y / 30 + time * 0.8) * amp * 0.4;
 
-    for (let y = 0; y < lowH; y++) {
-      for (let x = 0; x < lowW; x++) {
-        const wy = Math.sin(x / 22 + time) * amp + Math.sin(x / 9 - time * 1.3) * amp * 0.25;
-        const wx = Math.sin(y / 30 + time * 0.8) * amp * 0.4;
+                    const cx = Math.floor((x + wx) / CELL);
+                    const cy = Math.floor((y + wy) / CELL);
 
-        const cx = Math.floor((x + wx) / CELL);
-        const cy = Math.floor((y + wy) / CELL);
+                    const hash = Math.abs(((cx * 73856093) ^ (cy * 19349663)) % 1000);
 
-        // Stable pseudo-random pick per cell so colors don't flicker
-        const hash = Math.abs(((cx * 73856093) ^ (cy * 19349663)) % 1000);
+                    const isLight = (cx + cy) & 1;
+                    const palette = isLight ? LIGHT_RGB : DARK_RGB;
+                    const [r, g, b] = palette[hash % palette.length];
 
-        const isLight = (cx + cy) & 1;
-        const palette = isLight ? LIGHT_RGB : DARK_RGB;
-        const [r, g, b] = palette[hash % palette.length];
+                    const i = (y * lowW + x) * 4;
+                    data[i] = r;
+                    data[i + 1] = g;
+                    data[i + 2] = b;
+                    data[i + 3] = 255;
+                }
+            }
 
-        const i = (y * lowW + x) * 4;
-        data[i] = r;
-        data[i + 1] = g;
-        data[i + 2] = b;
-        data[i + 3] = 255;
-      }
-    }
+            lctx.putImageData(img, 0, 0);
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(low, 0, 0, w, h);
 
-    lctx.putImageData(img, 0, 0);
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(low, 0, 0, w, h);
+            ctx.fillStyle = OVERLAY;
+            ctx.fillRect(0, 0, w, h);
 
-    ctx.fillStyle = OVERLAY;
-    ctx.fillRect(0, 0, w, h);
+            requestAnimationFrame(draw);
+        }
 
-    requestAnimationFrame(draw);
-  }
-
-  resize();
-  window.addEventListener("resize", resize);
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    requestAnimationFrame(draw);
-  }
-</script>
+        resize();
+        window.addEventListener("resize", resize);
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            requestAnimationFrame(draw);
+        }
+    </script>
 </body>
 </html>
